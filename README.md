@@ -1,6 +1,6 @@
 # k-template-expandpath
 
-K0370 · 路径模板 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0370 · 路径模板 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 安全文件系统路径模板展开器 ({dir}/{name}.{ext})，对每个替换段严格拦截 ..、绝对路径前缀 / 与反斜杠注入。
 
@@ -11,7 +11,7 @@ K0370 · 路径模板 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import template_expandpath;`：
 
 ```sh
-k add kense-labs/k-template-expandpath --version "^0.1.0"
+k add kense-labs/k-template-expandpath --version "^0.1.1"
 k lock
 k audit
 ```

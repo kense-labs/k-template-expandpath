@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `e019af7ed9b91bfdd11158531b2886bdae0da636`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `acec24e2c1de0477b1e8a91a703e948e463333d0`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为安全文件系统路径模板展开器 ({dir}/{name}.{ext})，对每个替换段严格拦截 ..、绝对路径前缀 / 与反斜杠注入。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 1 个，为假的有 15 个。
 - 输入边界为覆盖安全段、.. 穿越段、含 / 注入段与未闭合占位符共 32 组样本。
-- 契约文件 SHA-256 为 `e15e6e59e98a72dea993c8379dff5907d712868edad9460875c80a44cbdafa3d`。
+- 契约文件 SHA-256 为 `ccb93989ead29de41579c5eb30dfd263106ba5dce734bd2fd3c88fa8730c650d`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if !core::is_safe_segment(val) {` 改为 `if !core::is_safe_segment(val) && false {` 后，第 3 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if !template_expandpath_core::is_safe_segment(val) {` 改为 `if !template_expandpath_core::is_safe_segment(val) && false {` 后，第 3 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
