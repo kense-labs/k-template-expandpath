@@ -1,0 +1,8 @@
+{
+  "scope": "安全文件系统路径模板展开器 ({dir}/{name}.{ext})，对每个替换段严格拦截 ..、绝对路径前缀 / 与反斜杠注入。",
+  "domain": "覆盖安全段、.. 穿越段、含 / 注入段与未闭合占位符共 32 组样本。",
+  "mutant": [
+    "if !core::is_safe_segment(val) {",
+    "if !core::is_safe_segment(val) && false {"
+  ]
+}
