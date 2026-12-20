@@ -1,4 +1,4 @@
-namespace core;
+namespace template_expandpath_core;
 
 import std;
 

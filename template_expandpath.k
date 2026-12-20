@@ -1,7 +1,7 @@
 namespace template_expandpath;
 
 import std;
-import .internal.core;
+import .internal.template_expandpath_core;
 
 struct PathOut {
     path:            u8[..127] = "",
@@ -35,7 +35,7 @@ fn format_path(tpl: const u8[:], k1: const u8[:], v1: const u8[:], k2: const u8[
             } else {
                 return 3;
             }
-            if !core::is_safe_segment(val) {
+            if !template_expandpath_core::is_safe_segment(val) {
                 return 2;
             }
             buf.append(val);
