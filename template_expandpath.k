@@ -23,9 +23,9 @@ fn format_path(tpl: const u8[:], k1: const u8[:], v1: const u8[:], k2: const u8[
 
     while p < tpl.len {
         if tpl[p] == 123 {
-            let rel = find(tpl[p + 1..], "}");
+            let rel = find(template_expandpath_core::_k_sub(tpl[..], p + 1, tpl.len), "}");
             if rel <= 0 { return 1; }
-            let key = tpl[p + 1..p + 1 + rel];
+            let key = template_expandpath_core::_k_sub(tpl[..], p + 1, p + 1 + rel);
             p = p + 2 + rel;
             var val: const u8[:] = "";
             if key == k1 {
